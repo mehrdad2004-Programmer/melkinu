@@ -4,7 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KartablController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProvinceCitiesController;
-use App\Http\Controllers\SaleController;
+use App\Http\Controllers\MelkinuSalingController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ShoppingController;
 use App\Http\Controllers\SMSController;
@@ -21,11 +21,12 @@ use App\Http\Controllers\OfficersController;
 
 
     Route::prefix("officers")->group(function(){
-        Route::post("register", [SaleController::class, "register"]);
-        Route::get("saleRequests", [SaleController::class, 'fetchData']);
-        Route::patch("updateStatus", [SaleController::class, "updateStatus"]);
-        Route::delete("saleRefer", [SaleController::class, "refer"]);
-        Route::get("saleDocs", [SaleController::class, "uploadSaleDocs"]);
+        Route::post("register", [MelkinuSalingController::class, "register"]);
+        Route::get("saleRequests", [MelkinuSalingController::class, 'read']);
+        Route::patch("updateStatus", [MelkinuSalingController::class, "update_status"]);
+        Route::delete("saleRefer", [MelkinuSalingController::class, "refer"]);
+        Route::delete("deleteRefer", [MelkinuSalingController::class, "delete_refer"]);
+        Route::get("saleDocs", [MelkinuSalingController::class, "upload_docs"]);
 
         Route::post("shoppingRequest", [ShoppingController::class, "register"]);
         Route::post("uploadShoppingDocs", [ShoppingController::class, "uploadDocs"]);

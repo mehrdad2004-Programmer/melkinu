@@ -11,19 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create("melkinou_land_info", function(Blueprint $table){
+        Schema::create("melkinu_sailing_info", function(Blueprint $table){
             $table->id();
-            $table->string("officer");
-            $table->string("sale_type");
+            $table->string("owner_fname");
+            $table->string("owner_lname");
+            $table->string("owner_phone");
+            $table->string("sailing_type");
             $table->string("land_type");
+            $table->string("region");
+            $table->string("province");
+            $table->string("city");
             $table->string("street");
             $table->string("alley");
-            $table->string("house_number");
-            $table->string("region");
-            $table->string("price");
-            $table->string("rahn")->nullable();
-            $table->string("ejareh")->nullable();
-            $table->integer("tr_code");
+            $table->string("number");
+            $table->string("room_no");
+            $table->string("tr_code");
             $table->timestamps();
         });
     }
@@ -33,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("melkinou_land_info");
+        Schema::dropIfExists("melkinu_sailing_info");
     }
 };

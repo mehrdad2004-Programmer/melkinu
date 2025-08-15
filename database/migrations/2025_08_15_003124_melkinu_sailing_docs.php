@@ -11,14 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create("melkinou_saling_access_logs", function (Blueprint $table){
+        Schema::create("melkinu_sailing_docs", function(Blueprint $table){
             $table->id();
-            $table->integer("tr_code");
-            $table->string("date");
-            $table->string("time");
-            $table->string("ip_address");
-            $table->string("user_agent");
-            $table->string("status")->default("1");
+            $table->string("id_card");
+            $table->string("tr_code");
+            $table->string("place_exp");
+            $table->string("id_no");
             $table->timestamps();
         });
     }
@@ -28,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("melkinou_saling_access_logs");
+        Schema::dropIfExists("melkinu_sailing_docs");
     }
 };
