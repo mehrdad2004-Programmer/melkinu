@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create("melkinou_refer_logs", function(Blueprint $table){
+        Schema::create("melkinu_sailing_work_flow", function(Blueprint $table){
             $table->id();
-            $table->integer("tr_code");
-            $table->string("sender");
+            $table->string("tr_code");
             $table->string("receptor");
+            $table->string("sender");
             $table->string("date");
             $table->string("time");
+            $table->string("status")->default("0");
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("melkinou_refer_logs");
+        Schema::dropIfExists("melkinu_sailing_work_flow");
     }
 };
