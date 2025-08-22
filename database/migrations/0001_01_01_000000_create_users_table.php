@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('semat');
             $table->string('region');
             $table->string('password');
+            $table->string("role_id");
+            $table->string("permission_id");
             $table->rememberToken();
             $table->timestamps();
         });

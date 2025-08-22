@@ -21,22 +21,22 @@ use App\Http\Controllers\OfficersController;
 
 
     Route::prefix("officers")->group(function(){
-        Route::post("register", [MelkinuSalingController::class, "register"]);
-        Route::get("saleRequests", [MelkinuSalingController::class, 'read']);
-        Route::patch("updateStatus", [MelkinuSalingController::class, "update_status"]);
-        Route::delete("saleRefer", [MelkinuSalingController::class, "refer"]);
+        Route::post("register", [MelkinuSalingController::class, "register"])->middleware("sailing.register");
+        Route::get("saleRequests", [MelkinuSalingController::class, 'read'])->middleware("sailing.read");
+        Route::patch("updateStatus", [MelkinuSalingController::class, "update_status"])->middleware("sailing.update");
+        Route::delete("saleRefer", [MelkinuSalingController::class, "refer"])->middleware("sailing.refer");
         Route::delete("deleteRefer", [MelkinuSalingController::class, "delete_refer"]);
         Route::get("saleDocs", [MelkinuSalingController::class, "upload_docs"]);
 
-        Route::post("shoppingRequest", [ShoppingController::class, "register"]);
-        Route::post("uploadShoppingDocs", [ShoppingController::class, "uploadDocs"]);
-        Route::post("referShopping", [ShoppingController::class, "refer"]);
-        Route::get("fetchShoppingData", [ShoppingController::class, "fetchData"]);
+        Route::post("shoppingRequest", [ShoppingController::class, "register"])->middleware("shopping.register");
+        Route::post("uploadShoppingDocs", [ShoppingController::class, "uploadDocs"])->middleware("shopping.upload");
+        Route::post("referShopping", [ShoppingController::class, "refer"])->middleware("shopping.refer");
+        Route::get("fetchShoppingData", [ShoppingController::class, "fetchData"])->middleware("shopping.read");
 
-        Route::get("getOfficers", [OfficersController::class, "get_data"]);
-        Route::delete("deleteOfficer", [OfficersController::class, "delete_officer"]);
-        Route::patch("updateOfficer", [OfficersController::class, "update_officer"]);
-        Route::post("registerOfficer", [OfficersController::class, "register_officer"]);
+        Route::get("getOfficers", [OfficersController::class, "get_data"])->middleware("officer.read");
+        Route::delete("deleteOfficer", [OfficersController::class, "delete_officer"])->middleware("officer.delete");
+        Route::patch("updateOfficer", [OfficersController::class, "update_officer"])->middleware("officer.update");
+        Route::post("registerOfficer", [OfficersController::class, "register_officer"])->middleware("officer.register");
     });
 
     Route::prefix("regions")->group(function(){

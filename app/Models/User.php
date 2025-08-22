@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\RolesModel;
 
 class User extends Authenticatable
 {
@@ -35,7 +36,6 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-
     /**
      * Get the attributes that should be cast.
      *
@@ -47,5 +47,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getRoles()
+    {
+        $roleIds = array_filter(explode(',', $this->role_id));
+        return RolesModel::whereIn('id', $roleIds)->get();
+    }
+
+    public function getPermissions()
+    {
+        $permissionIds = array_filter(explode(',', $this->permission_id));
+        return PermissionsModel::whereIn('id', $permissionIds)->get();
     }
 }
