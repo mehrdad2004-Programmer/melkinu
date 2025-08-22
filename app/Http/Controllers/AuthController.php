@@ -20,10 +20,17 @@ class AuthController extends Controller
                 ], 404);
             }
             if(Hash::check($request->password, $user->password)){
+
+                $roles = $user->getRoles();
+                $permissions = $user->getPermissions();
+
                 return response()->json([
                     "msg" => "ok",
                     "token" => $user->createToken("auth_token")->plainTextToken,
-                    "statuscode" => 200
+                    "statuscode" => 200,
+                    "data" => $user,
+                    'roles' => $roles,
+                    'permissions' => $permissions,
                 ], 200);
             }
 
